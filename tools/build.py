@@ -13,40 +13,45 @@ SITE = "https://coachw.club"
 GH = "https://github.com/grannyconger"
 
 SECTIONS = [
-    ("finance", "Personal finance", "Practice with taxes, credit, loans and investing."),
-    ("business", "Marketing & entrepreneurship", "Activities for marketing class."),
-    ("cs", "Computer science", "Coding practice and student work from Intro to Computer Programming."),
-    ("classroom", "Classroom tools", "Check-ins, vocabulary strategies and conference days."),
-    ("gmc", "Around GMC", "Schedules and stats for Blazers teams and the robotics club."),
+    ("finance", "Personal Finance", "Taxes, credit, loans and investing, practiced hands-on."),
+    ("business", "Marketing", "Activities for marketing lessons."),
+    ("cs", "Intro to Computer Programming", "Coding practice, projects and student work."),
+    ("classroom", "Every classroom", "Tools for any class, and a reference for teachers."),
+    ("gmc", "Around GMC", "Sites for GMC clubs and teams."),
 ]
 
 HERO = "stax"  # big preview in the header; screenshot at img/hero.jpg
 
-# (repo, section, title, blurb, live URL or None, language)
+# Taglines: what students do, and what it teaches. The section title names the class.
+# (repo, section, title, tagline, live URL, language)
 PROJECTS = [
-    ("1040", "finance", "Tax Return Practice", "Fill out a practice Form 1040 from real-looking W-2s and check your work.", "/1040/", "JavaScript"),
-    ("taxes", "finance", "Your First 1040", "A guided tour of where every number on a first tax return comes from.", "/taxes/", "HTML"),
-    ("credit-creatures", "finance", "Credit Creatures", "Raise a fantasy creature through its credit life, from first card to good standing.", "/credit-creatures/", "JavaScript"),
-    ("credit-quest", "finance", "Credit Quest", "Pick a character and make the choices that shape a credit score.", "/credit-quest/", "JavaScript"),
-    ("roll", "finance", "Roll with the Market", "A live, full-screen classroom system for a personal finance lesson.", "/roll/", "JavaScript"),
-    ("itg", "finance", "Invest, Trade, or Bet?", "A lesson on telling investing apart from trading and gambling.", "/itg/", "JavaScript"),
-    ("stax", "finance", "$tax Hall of Fame", "Leaderboard and record book for the class stock market game.", "/stax/", "JavaScript"),
-    ("loans", "finance", "Auto Loan Practice", "One-sitting practice comparing auto loan offers and payments.", "/loans/", "HTML"),
-    ("mortgage-rate-explorer", "finance", "Mortgage Rate Explorer", "55 years of U.S. mortgage rates in a beginner-friendly interactive chart.", "https://mortgage-rate-explorer.vercel.app", "JavaScript"),
-    ("markadex", "business", "Markadex Cards", "Students build their own baseball-style card while working through a marketing checklist.", "/markadex/", "HTML"),
-    ("orgcharts", "business", "Organization Charts", "Interactive org charts of real local organizations for marketing class.", "/orgcharts/", "HTML"),
-    ("icp", "cs", "ICP Course Site", "Upload an App Lab export and get a score and corrections in seconds.", "/icp/", "HTML"),
-    ("cyoa", "cs", "Choose Your Own Adventure", "A gallery of original adventure stories built by programming students.", "/cyoa/", "HTML"),
-    ("flippy-do", "cs", "Flippy Do", "Flip bits to practice converting between binary and decimal.", "/flippy-do/", "HTML"),
-    ("mood-meter", "classroom", "Mood Meter", "Students check in by energy and pleasantness at the start of class.", "https://mood-meter-ruby.vercel.app", "JavaScript"),
-    ("vocab-strats", "classroom", "Vocabulary Strategies Toolkit", "Twelve strategies for teaching vocabulary, with a quick finder.", "https://vocab-strats.vercel.app", "HTML"),
-    ("SLC-fall2026", "classroom", "Student-Led Conferences", "Live schedule and agenda display for fall conferences.", "/SLC-fall2026/", "HTML"),
-    ("bots", "gmc", "GMC Robotics", "Teams, FAQ, season calendar and event countdowns for the robotics club.", "/bots/", "JavaScript"),
-    ("rungmc", "gmc", "GMC Running Stats", "Cross country and track times, records and leaderboards.", "/rungmc/", "JavaScript"),
-    ("teamquiz", "gmc", "Pit Crew Planner", "Game-day schedule and crew sign-in for GMC sports.", "http://pitcrew.club/", "HTML"),
-    ("spin-the-gym", "gmc", "Spin the Gym", "An offline workout app that spins up your next superset.", "/spin-the-gym/", "TypeScript"),
-    ("chs", "gmc", "Rock the Block", "An offline mobile itinerary for a group trip.", "/chs/", "HTML"),
+    ("1040", "finance", "Tax Return Practice", "Students complete a practice Form 1040 from sample W-2s and check their work, learning how wages, deductions and withholding turn into a refund or a bill.", "/1040/", "JavaScript"),
+    ("taxes", "finance", "Your First 1040", "Students trace where every number on a first tax return comes from, from paycheck to final line.", "/taxes/", "HTML"),
+    ("credit-creatures", "finance", "Credit Creatures", "A gamified simulation: students raise a creature through its credit life and watch each money choice move its credit score.", "/credit-creatures/", "JavaScript"),
+    ("credit-quest", "finance", "Credit Quest", "Students answer scenario-based quiz questions and see how each decision builds or damages a credit score.", "/credit-quest/", "JavaScript"),
+    ("roll", "finance", "Roll with the Market", "Students play a live dice market game, choosing IN or OUT each round, then defend their choices with claim, evidence and reasoning.", "/roll/", "JavaScript"),
+    ("itg", "finance", "Invest, Trade, or Bet?", "Students sort money scenarios into investing, trading or gambling and explain the difference using claim, evidence and reasoning.", "/itg/", "JavaScript"),
+    ("stax", "finance", "$tax Hall of Fame", "The class record book for BuildYourStax.com, where students build investment portfolios and compete for the best returns.", "/stax/", "JavaScript"),
+    ("loans", "finance", "Auto Loan Practice", "Students run 36 auto loan offers through an amortization calculator to see how rate and term change the monthly payment and total interest.", "/loans/", "HTML"),
+    ("mortgage-rate-explorer", "finance", "Mortgage Rate Explorer", "Students explore 55 years of U.S. mortgage rates on an interactive graph and calculator to see how timing changes the cost of a home.", "https://mortgage-rate-explorer.vercel.app", "JavaScript"),
+    ("markadex", "business", "Markadex Cards", "Students build a baseball-style card for a real product, scouting its problem, offer, customer and sales stats.", "/markadex/", "HTML"),
+    ("orgcharts", "business", "Organization Charts", "Interactive org charts for a marketing lesson on how organizations are structured and who does what.", "/orgcharts/", "HTML"),
+    ("icp", "cs", "ICP Course Site", "Students build App Lab projects from a mockup and checklist, then upload them and get a score and corrections in seconds.", "/icp/", "HTML"),
+    ("cyoa", "cs", "Choose Your Own Adventure", "Students write branching adventure stories and build them into interactive web pages with HTML.", "/cyoa/", "HTML"),
+    ("flippy-do", "cs", "Flippy Do", "Students flip bits to convert between binary and decimal and see how computers store numbers.", "/flippy-do/", "HTML"),
+    ("mood-meter", "classroom", "Mood Meter", "Students in any class check in by naming how they feel by energy and pleasantness, building emotional literacy.", "https://mood-meter-ruby.vercel.app", "JavaScript"),
+    ("vocab-strats", "classroom", "Vocabulary Strategies Toolkit", "A quick reference for teachers: twelve strategies for teaching vocabulary in any subject.", "https://vocab-strats.vercel.app", "HTML"),
+    ("SLC-fall2026", "classroom", "Student-Led Conferences", "A live schedule and agenda display for conference days, as students lead conversations about their own progress.", "/SLC-fall2026/", "HTML"),
+    ("bots", "gmc", "GMC Robotics", "Team pages, a season calendar and event countdowns for the robotics club.", "/bots/", "JavaScript"),
+    ("rungmc", "gmc", "GMC Running Stats", "Times, records and leaderboards for the cross country and track teams.", "/rungmc/", "JavaScript"),
+    ("teamquiz", "gmc", "Pit Crew Planner", "Game-day schedules and crew sign-in for the Pit Crew club.", "http://pitcrew.club/", "HTML"),
+    ("chs", "gmc", "Rock the Block", "An offline itinerary for the swim team’s weekend away: schedule, heats, seating and directions.", "/chs/", "HTML"),
 ]
+
+# Credit owed to others, shown under the tagline: repo -> (text before link, link text, url)
+CREDITS = {
+    "mood-meter": ("Based on the Mood Meter from the ", "Yale Center for Emotional Intelligence", "https://www.ycei.org/"),
+}
 
 def live(url):
     return SITE + url if url.startswith("/") else url
@@ -65,8 +70,15 @@ def card(p, featured=False):
           <img src="img/{repo}{'-lg' if featured else ''}.jpg" alt="" width="{1200 if featured else 800}" height="{750 if featured else 500}" loading="lazy" decoding="async">
         </a>
         <h3><a href="{href}">{escape(title)}</a></h3>
-        <p>{escape(blurb)}</p>
+        <p>{escape(blurb)}</p>{credit(repo)}
       </article>"""
+
+
+def credit(repo):
+    if repo not in CREDITS:
+        return ""
+    pre, name, url = CREDITS[repo]
+    return f'\n        <p class="credit">{escape(pre)}<a href="{url}">{escape(name)}</a>.</p>'
 
 
 def build():
@@ -160,6 +172,8 @@ def build():
     .frame img {{ display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; }}
     h3 {{ margin: 16px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }}
     h3 a {{ text-decoration: none; }}
+    .card .credit {{ margin-top: 8px; font-size: 13px; color: var(--ink-3); }}
+    .card .credit a {{ text-underline-offset: 2px; }}
     .card p {{ margin: 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }}
 
     @media (hover: hover) and (pointer: fine) {{
