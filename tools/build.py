@@ -14,14 +14,13 @@ GH = "https://github.com/grannyconger"
 
 SECTIONS = [
     ("finance", "Personal finance", "Practice with taxes, credit, loans and investing."),
-    ("business", "Marketing & entrepreneurship", "Activities for marketing class and a summer founders camp."),
+    ("business", "Marketing & entrepreneurship", "Activities for marketing class."),
     ("cs", "Computer science", "Coding practice and student work from Intro to Computer Programming."),
     ("classroom", "Classroom tools", "Check-ins, vocabulary strategies and conference days."),
     ("gmc", "Around GMC", "Schedules and stats for Blazers teams and the robotics club."),
-    ("personal", "Side projects", "Made for friends and family."),
 ]
 
-HERO = "credit-creatures"  # big preview in the header; screenshot at img/hero.jpg
+HERO = "stax"  # big preview in the header; screenshot at img/hero.jpg
 
 # (repo, section, title, blurb, live URL or None, language)
 PROJECTS = [
@@ -34,30 +33,19 @@ PROJECTS = [
     ("stax", "finance", "$tax Hall of Fame", "Leaderboard and record book for the class stock market game.", "/stax/", "JavaScript"),
     ("loans", "finance", "Auto Loan Practice", "One-sitting practice comparing auto loan offers and payments.", "/loans/", "HTML"),
     ("mortgage-rate-explorer", "finance", "Mortgage Rate Explorer", "55 years of U.S. mortgage rates in a beginner-friendly interactive chart.", "https://mortgage-rate-explorer.vercel.app", "JavaScript"),
-    ("home-region-quiz", "finance", "Young Pro Homebase Finder", "A quiz that matches a young professional's priorities to a place to live.", "/home-region-quiz/", "HTML"),
     ("markadex", "business", "Markadex Cards", "Students build their own baseball-style card while working through a marketing checklist.", "/markadex/", "HTML"),
-    ("trendhunt", "business", "Trend Score Calculator", "Score product trends on demand, production and competition.", "/trendhunt/", "HTML"),
     ("orgcharts", "business", "Organization Charts", "Interactive org charts of real local organizations for marketing class.", "/orgcharts/", "HTML"),
-    ("surveys", "business", "Student Survey Hub", "Mission-based survey assignments for GMC Marketing students.", "/surveys/", "HTML"),
-    ("clemson", "business", "Launchpad Camp", "Landing page for a free high school entrepreneurship camp at Clemson.", "/clemson/", "HTML"),
     ("icp", "cs", "ICP Course Site", "Upload an App Lab export and get a score and corrections in seconds.", "/icp/", "HTML"),
-    ("codereps", "cs", "CodeReps", "Classroom coding practice, one rep at a time.", "https://codereps-navy.vercel.app", "TypeScript"),
     ("cyoa", "cs", "Choose Your Own Adventure", "A gallery of original adventure stories built by programming students.", "/cyoa/", "HTML"),
     ("flippy-do", "cs", "Flippy Do", "Flip bits to practice converting between binary and decimal.", "/flippy-do/", "HTML"),
     ("mood-meter", "classroom", "Mood Meter", "Students check in by energy and pleasantness at the start of class.", "https://mood-meter-ruby.vercel.app", "JavaScript"),
     ("vocab-strats", "classroom", "Vocabulary Strategies Toolkit", "Twelve strategies for teaching vocabulary, with a quick finder.", "https://vocab-strats.vercel.app", "HTML"),
     ("SLC-fall2026", "classroom", "Student-Led Conferences", "Live schedule and agenda display for fall conferences.", "/SLC-fall2026/", "HTML"),
     ("bots", "gmc", "GMC Robotics", "Teams, FAQ, season calendar and event countdowns for the robotics club.", "/bots/", "JavaScript"),
-    ("sports", "gmc", "GMC Athletics", "The 2026–27 athletics schedule on a single page.", "/sports/", "HTML"),
-    ("athletics", "gmc", "Blazers Athletics Calendar", "A month-by-month calendar for every Blazers team.", "/athletics/", "HTML"),
     ("rungmc", "gmc", "GMC Running Stats", "Cross country and track times, records and leaderboards.", "/rungmc/", "JavaScript"),
     ("teamquiz", "gmc", "Pit Crew Planner", "Game-day schedule and crew sign-in for GMC sports.", "http://pitcrew.club/", "HTML"),
-    ("music", "personal", "Listening History", "Spotify listening yearbooks for friends.", "/music/", "Python"),
-    ("spin-the-gym", "personal", "Spin the Gym", "An offline workout app that spins up your next superset.", "/spin-the-gym/", "TypeScript"),
-    ("chs", "personal", "Rock the Block", "An offline mobile itinerary for a group trip.", "/chs/", "HTML"),
-    ("road-trip", "personal", "Denver → Greenville", "A road trip planner with legs, stops and totals at a glance.", "/road-trip/", "HTML"),
-    ("meal", "personal", "Mother's Day Meal", "A cooking timeline for a big family dinner.", "/meal/", "HTML"),
-    ("todolist", "personal", "Today's List", "A simple checklist that saves as you go.", "/todolist/", "HTML"),
+    ("spin-the-gym", "gmc", "Spin the Gym", "An offline workout app that spins up your next superset.", "/spin-the-gym/", "TypeScript"),
+    ("chs", "gmc", "Rock the Block", "An offline mobile itinerary for a group trip.", "/chs/", "HTML"),
 ]
 
 def live(url):
@@ -78,7 +66,6 @@ def card(p, featured=False):
         </a>
         <h3><a href="{href}">{escape(title)}</a></h3>
         <p>{escape(blurb)}</p>
-        <a class="code" href="{GH}/{repo}">Code<span class="vh"> for {escape(title)}</span> ↗</a>
       </article>"""
 
 
@@ -104,7 +91,7 @@ def build():
         "mainEntity": {"@type": "ItemList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": live(p[4]), "name": p[2]} for i, p in enumerate(PROJECTS)]},
     }
-    desc = f"{n} web apps built by Coach W for classes, clubs and teams at Greer Middle College: personal finance, marketing, computer science and more. All open source."
+    desc = f"{n} web apps built by Coach W for classes, clubs and teams at Greer Middle College: personal finance, marketing, computer science and more."
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -148,12 +135,10 @@ def build():
     .intro {{ display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 48px; align-items: end; margin-bottom: 56px; }}
     .count {{ font-size: clamp(120px, 17vw, 216px); line-height: .78; font-weight: 850; font-stretch: 70%; letter-spacing: -.02em; color: var(--gold); }}
     h1 {{ margin: 0; font-weight: 500; font-size: 24px; line-height: 1.35; max-width: 30ch; text-wrap: balance; }}
-    .intro .gh {{ margin-top: 24px; }}
-    .gh {{ display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 6px; background: var(--gold); color: var(--green); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .15s ease; }}
     .hero-shot {{ display: block; margin-bottom: -160px; text-decoration: none; border-radius: 10px; overflow: hidden; background: var(--green-2);
                   box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 2px 2px rgb(10 16 8 / .08), 0 4px 4px rgb(10 16 8 / .08), 0 8px 8px rgb(10 16 8 / .08), 0 16px 16px rgb(10 16 8 / .08), 0 32px 32px rgb(10 16 8 / .08); }}
     .hero-shot .addr {{ background: var(--green-2); color: var(--on-green-2); }}
-    .hero-shot img {{ display: block; width: 100%; aspect-ratio: 12 / 5; height: auto; object-fit: cover; object-position: center 30%; }}
+    .hero-shot img {{ display: block; width: 100%; aspect-ratio: 12 / 5; height: auto; object-fit: cover; object-position: top; }}
 
     nav.cats {{ position: sticky; top: 0; z-index: 5; background: rgb(245 247 242 / .94); backdrop-filter: blur(8px); }}
     nav.cats .wrap {{ display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }}
@@ -176,14 +161,11 @@ def build():
     h3 {{ margin: 16px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }}
     h3 a {{ text-decoration: none; }}
     .card p {{ margin: 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }}
-    .code {{ align-self: flex-start; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink-3); text-decoration: none; }}
 
     @media (hover: hover) and (pointer: fine) {{
-      .gh:hover {{ background: #e0bf52; }}
       nav.cats a:hover {{ background: var(--raised); color: var(--ink); }}
       .card:hover .frame {{ box-shadow: 0 0 0 1px rgb(28 35 26 / .35); }}
-      h3 a:hover, .code:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
-      .code:hover {{ color: var(--ink); }}
+      h3 a:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
     }}
 
     footer {{ margin-top: 112px; padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }}
@@ -216,8 +198,7 @@ def build():
       <div class="intro">
         <span class="count" aria-hidden="true">{n}</span>
         <div>
-          <h1><span class="vh">{n} </span>web apps I’ve built for classes, clubs and teams at Greer Middle College, and a few for home.</h1>
-          <a class="gh" href="{GH}">All code on GitHub ↗</a>
+          <h1><span class="vh">{n} </span>web apps I’ve built for classes, clubs and teams at Greer Middle College.</h1>
         </div>
       </div>
       <a class="hero-shot" href="{escape(live(hero[4]))}" aria-label="Open {escape(hero[2])}">
@@ -237,7 +218,6 @@ def build():
   <footer>
     <div class="wrap">
       <span>Coach W, Greer Middle College. Updated {date.today().strftime('%B %Y')}.</span>
-      <a href="{GH}">github.com/grannyconger</a>
     </div>
   </footer>
 </body>
