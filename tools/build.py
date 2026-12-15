@@ -13,13 +13,15 @@ SITE = "https://coachw.club"
 GH = "https://github.com/grannyconger"
 
 SECTIONS = [
-    ("finance", "Personal finance", "Taxes, credit, loans and markets, taught by doing."),
-    ("business", "Marketing & entrepreneurship", "Tools for marketing class and young founders."),
-    ("cs", "Computer science", "Practice and showcases from Intro to Computer Programming."),
-    ("classroom", "Classroom tools", "Small things that make a school day run smoother."),
-    ("gmc", "Around GMC", "Clubs, teams and schedules for the Greer Middle College community."),
-    ("personal", "Side projects", "Built for friends, family and the weekend."),
+    ("finance", "Personal finance", "Practice with taxes, credit, loans and investing."),
+    ("business", "Marketing & entrepreneurship", "Activities for marketing class and a summer founders camp."),
+    ("cs", "Computer science", "Coding practice and student work from Intro to Computer Programming."),
+    ("classroom", "Classroom tools", "Check-ins, vocabulary strategies and conference days."),
+    ("gmc", "Around GMC", "Schedules and stats for Blazers teams and the robotics club."),
+    ("personal", "Side projects", "Made for friends and family."),
 ]
+
+HERO = "credit-creatures"  # big preview in the header; screenshot at img/hero.jpg
 
 # (repo, section, title, blurb, live URL or None, language)
 PROJECTS = [
@@ -58,41 +60,39 @@ PROJECTS = [
     ("todolist", "personal", "Today's List", "A simple checklist that saves as you go.", "/todolist/", "HTML"),
 ]
 
-LANG_COLORS = {"JavaScript": "#c9a227", "TypeScript": "#3178c6", "HTML": "#d4572a", "Python": "#3a6f9f"}
-
-
 def live(url):
     return SITE + url if url.startswith("/") else url
 
 
-def card(p):
-    repo, _, title, blurb, url, lang = p
-    href = live(url)
-    host = href.split("//", 1)[1].rstrip("/")
-    return f"""      <article class="card">
-        <a class="shot" href="{escape(href)}" tabindex="-1" aria-hidden="true">
-          <img src="img/{repo}.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+def address(url):
+    return live(url).split("//", 1)[1].rstrip("/")
+
+
+def card(p, featured=False):
+    repo, _, title, blurb, url, _lang = p
+    href = escape(live(url))
+    return f"""      <article class="card{' feat' if featured else ''}">
+        <a class="frame" href="{href}" tabindex="-1" aria-hidden="true">
+          <span class="addr">{escape(address(url))}</span>
+          <img src="img/{repo}{'-lg' if featured else ''}.jpg" alt="" width="{1200 if featured else 800}" height="{750 if featured else 500}" loading="lazy" decoding="async">
         </a>
-        <div class="body">
-          <h3><a href="{escape(href)}">{escape(title)}</a></h3>
-          <p>{escape(blurb)}</p>
-          <div class="meta">
-            <span class="host">{escape(host)}</span>
-            <span class="lang"><i style="background:{LANG_COLORS.get(lang, '#888')}"></i>{lang}</span>
-            <a class="code" href="{GH}/{repo}" aria-label="Source code for {escape(title)} on GitHub">Code</a>
-          </div>
-        </div>
+        <h3><a href="{href}">{escape(title)}</a></h3>
+        <p>{escape(blurb)}</p>
+        <a class="code" href="{GH}/{repo}">Code<span class="vh"> for {escape(title)}</span> ↗</a>
       </article>"""
 
 
 def build():
     n = len(PROJECTS)
+    hero = next(p for p in PROJECTS if p[0] == HERO)
     nav = "\n".join(f'      <a href="#{k}">{escape(t)} <span>{sum(p[1] == k for p in PROJECTS)}</span></a>' for k, t, _ in SECTIONS)
     sections = []
     for key, title, lede in SECTIONS:
-        cards = "\n".join(card(p) for p in PROJECTS if p[1] == key)
+        items = [p for p in PROJECTS if p[1] == key]
+        cards = "\n".join(card(p, featured=(i == 0 and len(items) >= 3)) for i, p in enumerate(items))
         sections.append(f"""    <section id="{key}">
-      <header class="sec-head"><h2>{escape(title)}</h2><p>{escape(lede)}</p></header>
+      <h2>{escape(title)}</h2>
+      <p class="lede">{escape(lede)}</p>
       <div class="grid">
 {cards}
       </div>
@@ -104,7 +104,7 @@ def build():
         "mainEntity": {"@type": "ItemList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": live(p[4]), "name": p[2]} for i, p in enumerate(PROJECTS)]},
     }
-    desc = f"{n} classroom apps, games and tools for personal finance, marketing and computer science, built by Coach W at Greer Middle College. All open source."
+    desc = f"{n} web apps built by Coach W for classes, clubs and teams at Greer Middle College: personal finance, marketing, computer science and more. All open source."
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -115,87 +115,115 @@ def build():
   <meta name="description" content="{escape(desc)}">
   <link rel="canonical" href="{SITE}/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Coach W — classroom apps and projects">
+  <meta property="og:title" content="Coach W — {n} web apps for Greer Middle College">
   <meta property="og:description" content="{escape(desc)}">
   <meta property="og:url" content="{SITE}/">
   <meta property="og:image" content="{SITE}/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1f2a1b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2a1b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23d4af37' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#232e1f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232e1f'/%3E%3Ctext x='16' y='23.5' font-family='Arial Narrow,Arial,sans-serif' font-size='21' font-weight='800' fill='%23d4af37' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <style>
     :root {{
-      --ink: #1d2419; --muted: #5d6657; --paper: #f5f1e8; --card: #fffdf8;
-      --line: #e2dccd; --green: #1f2a1b; --gold: #d4af37; --gold-ink: #8a6d12;
-      --serif: "Fraunces", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif;
+      --green: #232e1f; --green-2: #2c3927; --gold: #d4af37;
+      --page: #f5f7f2; --raised: #e9ece5; --line: rgb(28 35 26 / .1);
+      --ink: #1c231a; --ink-2: #4b5447; --ink-3: #5f675b;
+      --on-green: #eef0e8; --on-green-2: #b9c0b1;
+      --ease: cubic-bezier(.32, .72, 0, 1);
     }}
     * {{ box-sizing: border-box; }}
-    html {{ scroll-behavior: smooth; scroll-padding-top: 72px; }}
-    body {{ margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }}
+    html {{ scroll-padding-top: 64px; }}
+    body {{ margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }}
     a {{ color: inherit; }}
-    .wrap {{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }}
+    a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }}
+    .wrap {{ max-width: 1200px; margin: 0 auto; padding: 0 32px; }}
+    .vh {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
 
-    .hero {{ background: var(--green); color: #efe9d8; padding: 72px 0 64px; }}
-    .eyebrow {{ font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 20px; }}
-    h1 {{ font: 650 clamp(40px, 6.4vw, 76px)/1.02 var(--serif); letter-spacing: -.02em; margin: 0; max-width: 15ch; text-wrap: balance; }}
-    h1 em {{ font-style: normal; color: var(--gold); }}
-    .lede {{ font-size: 19px; line-height: 1.55; color: #c9c3b1; max-width: 58ch; margin: 24px 0 0; }}
-    .hero-links {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }}
-    .btn {{ display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; }}
-    .btn.primary {{ background: var(--gold); color: var(--green); }}
-    .btn.ghost {{ border: 1px solid #4a5743; color: #efe9d8; }}
-    .btn:hover {{ filter: brightness(1.08); }}
+    /* header: the count is the headline, one real app is the picture */
+    .hero {{ background: var(--green); color: var(--on-green); padding-top: 40px; margin-bottom: 200px; display: flow-root; }}
+    .brand {{ font-weight: 600; font-size: 17px; color: var(--gold); margin: 0 0 56px; }}
+    .intro {{ display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 48px; align-items: end; margin-bottom: 56px; }}
+    .count {{ font-size: clamp(120px, 17vw, 216px); line-height: .78; font-weight: 850; font-stretch: 70%; letter-spacing: -.02em; color: var(--gold); }}
+    h1 {{ margin: 0; font-weight: 500; font-size: 24px; line-height: 1.35; max-width: 30ch; text-wrap: balance; }}
+    .intro .gh {{ margin-top: 24px; }}
+    .gh {{ display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 6px; background: var(--gold); color: var(--green); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .15s ease; }}
+    .hero-shot {{ display: block; margin-bottom: -160px; text-decoration: none; border-radius: 10px; overflow: hidden; background: var(--green-2);
+                  box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 2px 2px rgb(10 16 8 / .08), 0 4px 4px rgb(10 16 8 / .08), 0 8px 8px rgb(10 16 8 / .08), 0 16px 16px rgb(10 16 8 / .08), 0 32px 32px rgb(10 16 8 / .08); }}
+    .hero-shot .addr {{ background: var(--green-2); color: var(--on-green-2); }}
+    .hero-shot img {{ display: block; width: 100%; aspect-ratio: 12 / 5; height: auto; object-fit: cover; object-position: center 30%; }}
 
-    nav.cats {{ position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }}
-    nav.cats .wrap {{ display: flex; gap: 6px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }}
-    nav.cats a {{ flex: none; text-decoration: none; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 999px; color: var(--muted); }}
-    nav.cats a span {{ color: #a39d8c; margin-left: 2px; }}
-    nav.cats a:hover {{ background: #ebe5d6; color: var(--ink); }}
+    nav.cats {{ position: sticky; top: 0; z-index: 5; background: rgb(245 247 242 / .94); backdrop-filter: blur(8px); }}
+    nav.cats .wrap {{ display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }}
+    nav.cats a {{ flex: none; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; color: var(--ink-2); transition: background-color .15s ease; }}
+    nav.cats a span {{ color: var(--ink-3); font-variant-numeric: tabular-nums; }}
 
-    section {{ padding: 56px 0 8px; }}
-    .sec-head {{ display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 28px; }}
-    h2 {{ font: 650 30px/1.1 var(--serif); letter-spacing: -.01em; margin: 0; }}
-    .sec-head p {{ margin: 0; color: var(--muted); }}
+    section {{ padding-top: 72px; }}
+    h2 {{ margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.05; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; }}
+    .lede {{ margin: 8px 0 32px; color: var(--ink-2); font-size: 17px; text-wrap: pretty; }}
 
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }}
-    .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
-             box-shadow: 0 1px 2px rgb(31 42 27 / .04), 0 4px 16px -8px rgb(31 42 27 / .12); transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }}
-    .card:hover {{ transform: translateY(-3px); box-shadow: 0 2px 4px rgb(31 42 27 / .05), 0 14px 32px -12px rgb(31 42 27 / .25); }}
-    .shot {{ display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #ece6d8; }}
-    .shot img {{ width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s cubic-bezier(.2,.8,.2,1); }}
-    .card:hover .shot img {{ transform: scale(1.03); }}
-    .body {{ padding: 18px 20px 16px; display: flex; flex-direction: column; flex: 1; }}
-    h3 {{ font: 600 19px/1.25 var(--sans); margin: 0 0 6px; }}
+    .grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; grid-auto-flow: row dense; }}
+    .card {{ display: flex; flex-direction: column; min-width: 0; }}
+    .feat {{ grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; }}
+    .feat .frame {{ grid-row: 1 / span 4; }}
+    .feat h3 {{ margin-top: 28px; font-size: 32px; line-height: 1.1; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; }}
+    .feat p {{ font-size: 17px; margin-top: 4px; }}
+    .frame {{ text-decoration: none; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .15s ease; }}
+    .addr {{ display: block; padding: 6px 12px; font-size: 12px; line-height: 16px; color: var(--ink-3); background: var(--raised); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+    .frame img {{ display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; }}
+    h3 {{ margin: 16px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }}
     h3 a {{ text-decoration: none; }}
-    h3 a:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
-    .body p {{ margin: 0 0 16px; color: var(--muted); font-size: 15px; }}
-    .meta {{ margin-top: auto; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }}
-    .host {{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }}
-    .lang {{ display: inline-flex; align-items: center; gap: 6px; flex: none; }}
-    .lang i {{ width: 9px; height: 9px; border-radius: 50%; }}
-    .code {{ margin-left: auto; flex: none; font-weight: 600; color: var(--gold-ink); text-decoration: none; padding: 6px 10px; margin-right: -10px; border-radius: 8px; }}
-    .code:hover {{ background: #f3ecd6; }}
-    a:focus-visible {{ outline: 2px solid var(--gold-ink); outline-offset: 2px; border-radius: 6px; }}
+    .card p {{ margin: 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }}
+    .code {{ align-self: flex-start; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink-3); text-decoration: none; }}
 
-    footer {{ margin-top: 72px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }}
+    @media (hover: hover) and (pointer: fine) {{
+      .gh:hover {{ background: #e0bf52; }}
+      nav.cats a:hover {{ background: var(--raised); color: var(--ink); }}
+      .card:hover .frame {{ box-shadow: 0 0 0 1px rgb(28 35 26 / .35); }}
+      h3 a:hover, .code:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
+      .code:hover {{ color: var(--ink); }}
+    }}
+
+    footer {{ margin-top: 112px; padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }}
     footer .wrap {{ display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }}
-    @media (max-width: 560px) {{ .hero {{ padding: 48px 0 44px; }} .lede {{ font-size: 17px; }} .grid {{ grid-template-columns: 1fr; }} }}
-    @media (prefers-reduced-motion: reduce) {{ *, html {{ transition: none !important; scroll-behavior: auto; }} }}
+
+    @media (max-width: 960px) {{
+      .intro {{ grid-template-columns: 1fr; gap: 24px; }}
+      .grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+      .feat {{ display: flex; }}
+      .feat h3 {{ margin-top: 16px; font-size: 26px; }}
+    }}
+    @media (max-width: 600px) {{
+      .wrap {{ padding: 0 20px; }}
+      .hero {{ padding-top: 28px; margin-bottom: 128px; }}
+      .brand {{ margin-bottom: 32px; }}
+      .intro {{ margin-bottom: 40px; }}
+      h1 {{ font-size: 20px; }}
+      .hero-shot {{ margin-bottom: -96px; }}
+      .hero-shot img {{ aspect-ratio: 16 / 10; }}
+      .grid {{ grid-template-columns: 1fr; gap: 40px; }}
+      .feat h3 {{ font-size: 24px; }}
+      section {{ padding-top: 56px; }}
+    }}
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">coachw.club · {n} projects</p>
-      <h1>Things I've built for the <em>classroom</em> and beyond.</h1>
-      <p class="lede">Lessons, games and tools for personal finance, marketing and computer science at Greer Middle College, plus a few side projects. Every one is open source.</p>
-      <div class="hero-links">
-        <a class="btn primary" href="#finance">See the projects</a>
-        <a class="btn ghost" href="{GH}">GitHub @grannyconger</a>
+      <p class="brand">Coach W</p>
+      <div class="intro">
+        <span class="count" aria-hidden="true">{n}</span>
+        <div>
+          <h1><span class="vh">{n} </span>web apps I’ve built for classes, clubs and teams at Greer Middle College, and a few for home.</h1>
+          <a class="gh" href="{GH}">All code on GitHub ↗</a>
+        </div>
       </div>
+      <a class="hero-shot" href="{escape(live(hero[4]))}" aria-label="Open {escape(hero[2])}">
+        <span class="addr">{escape(address(hero[4]))}</span>
+        <img src="img/hero.jpg" alt="{escape(hero[2])}: {escape(hero[3])}" width="1200" height="600">
+      </a>
     </div>
   </header>
   <nav class="cats" aria-label="Project categories">
@@ -208,7 +236,7 @@ def build():
   </main>
   <footer>
     <div class="wrap">
-      <span>© {date.today().year} Coach W · Hosted on GitHub Pages</span>
+      <span>Coach W, Greer Middle College. Updated {date.today().strftime('%B %Y')}.</span>
       <a href="{GH}">github.com/grannyconger</a>
     </div>
   </footer>
