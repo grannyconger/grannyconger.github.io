@@ -2,332 +2,237 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coach W</title>
-  <meta name="description" content="21 web apps built by Coach W for classes, clubs and teams at Greer Middle College: personal finance, marketing, computer science and more.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coach W · Lessons students play</title>
+  <meta name="description" content="Custom web apps for GMC students: 21 lessons, tools and sites Coach W built for classes, clubs and teams at Greer Middle College.">
   <link rel="canonical" href="https://coachw.club/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Coach W — 21 web apps for Greer Middle College">
-  <meta property="og:description" content="21 web apps built by Coach W for classes, clubs and teams at Greer Middle College: personal finance, marketing, computer science and more.">
+  <meta property="og:title" content="Coach W · Lessons students play">
+  <meta property="og:description" content="Custom web apps for GMC students: 21 lessons, tools and sites Coach W built for classes, clubs and teams at Greer Middle College.">
   <meta property="og:url" content="https://coachw.club/">
   <meta property="og:image" content="https://coachw.club/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#232e1f">
+  <meta name="theme-color" content="#0c140b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232e1f'/%3E%3Ctext x='16' y='23.5' font-family='Arial Narrow,Arial,sans-serif' font-size='21' font-weight='800' fill='%23d4af37' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Coach W — projects", "url": "https://coachw.club/", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://coachw.club/1040/", "name": "Tax Return Practice"}, {"@type": "ListItem", "position": 2, "url": "https://coachw.club/taxes/", "name": "Your First 1040"}, {"@type": "ListItem", "position": 3, "url": "https://coachw.club/credit-creatures/", "name": "Credit Creatures"}, {"@type": "ListItem", "position": 4, "url": "https://coachw.club/credit-quest/", "name": "Credit Quest"}, {"@type": "ListItem", "position": 5, "url": "https://coachw.club/roll/", "name": "Roll with the Market"}, {"@type": "ListItem", "position": 6, "url": "https://coachw.club/itg/", "name": "Invest, Trade, or Bet?"}, {"@type": "ListItem", "position": 7, "url": "https://coachw.club/stax/", "name": "$tax Hall of Fame"}, {"@type": "ListItem", "position": 8, "url": "https://coachw.club/loans/", "name": "Auto Loan Practice"}, {"@type": "ListItem", "position": 9, "url": "https://mortgage-rate-explorer.vercel.app", "name": "Mortgage Rate Explorer"}, {"@type": "ListItem", "position": 10, "url": "https://coachw.club/markadex/", "name": "Markadex Cards"}, {"@type": "ListItem", "position": 11, "url": "https://coachw.club/orgcharts/", "name": "Organization Charts"}, {"@type": "ListItem", "position": 12, "url": "https://coachw.club/icp/", "name": "ICP Course Site"}, {"@type": "ListItem", "position": 13, "url": "https://coachw.club/cyoa/", "name": "Choose Your Own Adventure"}, {"@type": "ListItem", "position": 14, "url": "https://coachw.club/flippy-do/", "name": "Flippy Do"}, {"@type": "ListItem", "position": 15, "url": "https://mood-meter-ruby.vercel.app", "name": "Mood Meter"}, {"@type": "ListItem", "position": 16, "url": "https://vocab-strats.vercel.app", "name": "Vocabulary Strategies Toolkit"}, {"@type": "ListItem", "position": 17, "url": "https://coachw.club/SLC-fall2026/", "name": "Student-Led Conferences"}, {"@type": "ListItem", "position": 18, "url": "https://coachw.club/bots/", "name": "GMC Robotics"}, {"@type": "ListItem", "position": 19, "url": "https://coachw.club/rungmc/", "name": "GMC Running Stats"}, {"@type": "ListItem", "position": 20, "url": "http://pitcrew.club/", "name": "Pit Crew Planner"}, {"@type": "ListItem", "position": 21, "url": "https://coachw.club/chs/", "name": "Rock the Block"}]}}</script>
-  <style>
-    :root {
-      --green: #232e1f; --green-2: #2c3927; --gold: #d4af37;
-      --page: #f5f7f2; --raised: #e9ece5; --line: rgb(28 35 26 / .1);
-      --ink: #1c231a; --ink-2: #4b5447; --ink-3: #5f675b;
-      --on-green: #eef0e8; --on-green-2: #b9c0b1;
-      --ease: cubic-bezier(.32, .72, 0, 1);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 64px; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
-    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    /* header: the count is the headline, one real app is the picture */
-    .hero { background: var(--green); color: var(--on-green); padding-top: 40px; margin-bottom: 200px; display: flow-root; }
-    .brand { font-weight: 600; font-size: 17px; color: var(--gold); margin: 0 0 56px; }
-    .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 48px; align-items: end; margin-bottom: 56px; }
-    .count { font-size: clamp(120px, 17vw, 216px); line-height: .78; font-weight: 850; font-stretch: 70%; letter-spacing: -.02em; color: var(--gold); }
-    h1 { margin: 0; font-weight: 500; font-size: 24px; line-height: 1.35; max-width: 30ch; text-wrap: balance; }
-    .hero-shot { display: block; margin-bottom: -160px; text-decoration: none; border-radius: 10px; overflow: hidden; background: var(--green-2);
-                  box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 2px 2px rgb(10 16 8 / .08), 0 4px 4px rgb(10 16 8 / .08), 0 8px 8px rgb(10 16 8 / .08), 0 16px 16px rgb(10 16 8 / .08), 0 32px 32px rgb(10 16 8 / .08); }
-    .hero-shot .addr { background: var(--green-2); color: var(--on-green-2); }
-    .hero-shot img { display: block; width: 100%; aspect-ratio: 12 / 5; height: auto; object-fit: cover; object-position: top; }
-
-    nav.cats { position: sticky; top: 0; z-index: 5; background: rgb(245 247 242 / .94); backdrop-filter: blur(8px); }
-    nav.cats .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
-    nav.cats a { flex: none; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; color: var(--ink-2); transition: background-color .15s ease; }
-    nav.cats a span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
-
-    section { padding-top: 72px; }
-    h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.05; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; }
-    .lede { margin: 8px 0 32px; color: var(--ink-2); font-size: 17px; text-wrap: pretty; }
-
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; grid-auto-flow: row dense; }
-    .card { display: flex; flex-direction: column; min-width: 0; }
-    .feat { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; }
-    .feat .frame { grid-row: 1 / span 4; }
-    .feat h3 { margin-top: 28px; font-size: 32px; line-height: 1.1; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; }
-    .feat p { font-size: 17px; margin-top: 4px; }
-    .frame { text-decoration: none; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .15s ease; }
-    .addr { display: block; padding: 6px 12px; font-size: 12px; line-height: 16px; color: var(--ink-3); background: var(--raised); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .frame img { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; }
-    h3 { margin: 16px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }
-    h3 a { text-decoration: none; }
-    .card .credit { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
-    .card .credit a { text-underline-offset: 2px; }
-    .card p { margin: 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
-
-    @media (hover: hover) and (pointer: fine) {
-      nav.cats a:hover { background: var(--raised); color: var(--ink); }
-      .card:hover .frame { box-shadow: 0 0 0 1px rgb(28 35 26 / .35); }
-      h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    }
-
-    footer { margin-top: 112px; padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-    @media (max-width: 960px) {
-      .intro { grid-template-columns: 1fr; gap: 24px; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .feat { display: flex; }
-      .feat h3 { margin-top: 16px; font-size: 26px; }
-    }
-    @media (max-width: 600px) {
-      .wrap { padding: 0 20px; }
-      .hero { padding-top: 28px; margin-bottom: 128px; }
-      .brand { margin-bottom: 32px; }
-      .intro { margin-bottom: 40px; }
-      h1 { font-size: 20px; }
-      .hero-shot { margin-bottom: -96px; }
-      .hero-shot img { aspect-ratio: 16 / 10; }
-      .grid { grid-template-columns: 1fr; gap: 40px; }
-      .feat h3 { font-size: 24px; }
-      section { padding-top: 56px; }
-    }
-  </style>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero/land-still-0.webp" as="image" media="(min-aspect-ratio: 9/10)">
+  <link rel="preload" href="img/hero/port-still-0.webp" as="image" media="(max-aspect-ratio: 9/10)">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Coach W — web apps for Greer Middle College", "url": "https://coachw.club/", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://coachw.club/1040/", "name": "Tax Return Practice"}, {"@type": "ListItem", "position": 2, "url": "https://coachw.club/taxes/", "name": "Your First 1040"}, {"@type": "ListItem", "position": 3, "url": "https://coachw.club/credit-creatures/", "name": "Credit Creatures"}, {"@type": "ListItem", "position": 4, "url": "https://coachw.club/credit-quest/", "name": "Credit Quest"}, {"@type": "ListItem", "position": 5, "url": "https://coachw.club/roll/", "name": "Roll with the Market"}, {"@type": "ListItem", "position": 6, "url": "https://coachw.club/itg/", "name": "Invest, Trade, or Bet?"}, {"@type": "ListItem", "position": 7, "url": "https://coachw.club/stax/", "name": "$tax Hall of Fame"}, {"@type": "ListItem", "position": 8, "url": "https://coachw.club/loans/", "name": "Auto Loan Practice"}, {"@type": "ListItem", "position": 9, "url": "https://mortgage-rate-explorer.vercel.app", "name": "Mortgage Rate Explorer"}, {"@type": "ListItem", "position": 10, "url": "https://coachw.club/markadex/", "name": "Markadex Cards"}, {"@type": "ListItem", "position": 11, "url": "https://coachw.club/orgcharts/", "name": "Organization Charts"}, {"@type": "ListItem", "position": 12, "url": "https://coachw.club/icp/", "name": "ICP Course Site"}, {"@type": "ListItem", "position": 13, "url": "https://coachw.club/cyoa/", "name": "Choose Your Own Adventure"}, {"@type": "ListItem", "position": 14, "url": "https://coachw.club/flippy-do/", "name": "Flippy Do"}, {"@type": "ListItem", "position": 15, "url": "https://mood-meter-ruby.vercel.app", "name": "Mood Meter"}, {"@type": "ListItem", "position": 16, "url": "https://vocab-strats.vercel.app", "name": "Vocabulary Strategies Toolkit"}, {"@type": "ListItem", "position": 17, "url": "https://coachw.club/SLC-fall2026/", "name": "Student-Led Conferences"}, {"@type": "ListItem", "position": 18, "url": "https://coachw.club/bots/", "name": "GMC Robotics"}, {"@type": "ListItem", "position": 19, "url": "https://coachw.club/rungmc/", "name": "GMC Running Stats"}, {"@type": "ListItem", "position": 20, "url": "http://pitcrew.club/", "name": "Pit Crew Planner"}, {"@type": "ListItem", "position": 21, "url": "https://coachw.club/chs/", "name": "Rock the Block"}]}}</script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="brand">Coach W</p>
-      <div class="intro">
-        <span class="count" aria-hidden="true">21</span>
-        <div>
-          <h1><span class="vh">21 </span>web apps I’ve built for classes, clubs and teams at Greer Middle College.</h1>
-        </div>
+  <header class="hero" id="hero">
+    <picture class="still">
+      <source media="(prefers-reduced-motion: reduce) and (max-aspect-ratio: 9/10)" srcset="img/hero/port-still-final.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="img/hero/land-still-final.webp">
+      <source media="(max-aspect-ratio: 9/10)" srcset="img/hero/port-still-0.webp">
+      <img src="img/hero/land-still-0.webp" alt="" width="3072" height="2048" fetchpriority="high">
+    </picture>
+    <div class="fx" id="photo"></div>
+    <div class="fx" id="paint"></div>
+    <div class="fx" id="card"></div>
+    <div class="fx" id="rays"></div>
+    <div class="fx" id="fade"></div>
+    <div class="ui">
+      <nav class="top" aria-label="Main">
+        <a class="mark" href="/">Coach W</a>
+        <ul class="links">
+          <li><a href="#finance">Personal Finance</a></li>
+          <li><a href="#marketing">Marketing</a></li>
+          <li><a href="#programming">Programming</a></li>
+          <li><a href="#extras">Extras</a></li>
+        </ul>
+        <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+      </nav>
+      <div class="lockup">
+        <h1>Lessons<br>students<br><em>play</em></h1>
+        <a class="badge" href="#finance"><span>See the apps</span></a>
       </div>
-      <a class="hero-shot" href="https://coachw.club/stax/" aria-label="Open $tax Hall of Fame">
-        <span class="addr">coachw.club/stax</span>
-        <img src="img/hero.jpg" alt="$tax Hall of Fame: The class record book for BuildYourStax.com, where students build investment portfolios and compete for the best returns." width="1200" height="600">
-      </a>
+      <p class="caps"><span>Custom web apps for GMC students</span><span>Greer Middle College</span></p>
     </div>
+    <div class="fx" id="grain"></div>
   </header>
-  <nav class="cats" aria-label="Project categories">
-    <div class="wrap">
-      <a href="#finance">Personal Finance <span>9</span></a>
-      <a href="#business">Marketing <span>2</span></a>
-      <a href="#cs">Intro to Computer Programming <span>3</span></a>
-      <a href="#classroom">Every classroom <span>3</span></a>
-      <a href="#gmc">Around GMC <span>4</span></a>
+  <dialog id="menu" class="menu" aria-label="Menu">
+    <div class="menu-in">
+      <div class="top"><span class="mark">Coach W</span><button class="menu-close" type="button">Close</button></div>
+      <ol>
+        <li><a href="#finance">Personal Finance <span>9</span></a></li>
+        <li><a href="#marketing">Marketing <span>2</span></a></li>
+        <li><a href="#programming">Programming <span>3</span></a></li>
+        <li><a href="#extras">Extras <span>7</span></a></li>
+      </ol>
     </div>
-  </nav>
-  <main class="wrap">
-    <section id="finance">
-      <h2>Personal Finance</h2>
-      <p class="lede">Taxes, credit, loans and investing, practiced hands-on.</p>
-      <div class="grid">
-      <article class="card feat">
-        <a class="frame" href="https://coachw.club/1040/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/1040</span>
-          <img src="img/1040-lg.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/1040/">Tax Return Practice</a></h3>
-        <p>Students complete a practice Form 1040 from sample W-2s and check their work, learning how wages, deductions and withholding turn into a refund or a bill.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/taxes/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/taxes</span>
-          <img src="img/taxes.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/taxes/">Your First 1040</a></h3>
-        <p>Students trace where every number on a first tax return comes from, from paycheck to final line.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/credit-creatures/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/credit-creatures</span>
-          <img src="img/credit-creatures.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/credit-creatures/">Credit Creatures</a></h3>
-        <p>A gamified simulation: students raise a creature through its credit life and watch each money choice move its credit score.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/credit-quest/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/credit-quest</span>
-          <img src="img/credit-quest.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/credit-quest/">Credit Quest</a></h3>
-        <p>Students answer scenario-based quiz questions and see how each decision builds or damages a credit score.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/roll/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/roll</span>
-          <img src="img/roll.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/roll/">Roll with the Market</a></h3>
-        <p>Students play a live dice market game, choosing IN or OUT each round, then defend their choices with claim, evidence and reasoning.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/itg/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/itg</span>
-          <img src="img/itg.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/itg/">Invest, Trade, or Bet?</a></h3>
-        <p>Students sort money scenarios into investing, trading or gambling and explain the difference using claim, evidence and reasoning.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/stax/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/stax</span>
-          <img src="img/stax.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/stax/">$tax Hall of Fame</a></h3>
-        <p>The class record book for BuildYourStax.com, where students build investment portfolios and compete for the best returns.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/loans/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/loans</span>
-          <img src="img/loans.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/loans/">Auto Loan Practice</a></h3>
-        <p>Students run 36 auto loan offers through an amortization calculator to see how rate and term change the monthly payment and total interest.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://mortgage-rate-explorer.vercel.app" tabindex="-1" aria-hidden="true">
-          <span class="addr">mortgage-rate-explorer.vercel.app</span>
-          <img src="img/mortgage-rate-explorer.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://mortgage-rate-explorer.vercel.app">Mortgage Rate Explorer</a></h3>
-        <p>Students explore 55 years of U.S. mortgage rates on an interactive graph and calculator to see how timing changes the cost of a home.</p>
-      </article>
-      </div>
+  </dialog>
+  <main>
+    <section class="set" id="finance" aria-labelledby="h-finance">
+      <header class="set-head">
+        <h2 id="h-finance">Personal Finance</h2>
+        <p>Taxes, credit, loans and investing, practiced hands-on.</p>
+        <span class="count">9 apps</span>
+      </header>
+      <ol class="binder" start="1">
+        <li class="card">
+          <div class="art"><img src="img/1040.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/1040/">Tax Return Practice</a></h3><span class="no" aria-hidden="true">01</span></div>
+          <p>Students complete a practice Form 1040 from sample W-2s and check their work, learning how wages, deductions and withholding turn into a refund or a bill.</p>
+          <p class="url">coachw.club/1040</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/taxes.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/taxes/">Your First 1040</a></h3><span class="no" aria-hidden="true">02</span></div>
+          <p>Students trace where every number on a first tax return comes from, from paycheck to final line.</p>
+          <p class="url">coachw.club/taxes</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/credit-creatures.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/credit-creatures/">Credit Creatures</a></h3><span class="no" aria-hidden="true">03</span></div>
+          <p>A gamified simulation: students raise a creature through its credit life and watch each money choice move its credit score.</p>
+          <p class="url">coachw.club/credit-creatures</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/credit-quest.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/credit-quest/">Credit Quest</a></h3><span class="no" aria-hidden="true">04</span></div>
+          <p>Students answer scenario-based quiz questions and see how each decision builds or damages a credit score.</p>
+          <p class="url">coachw.club/credit-quest</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/roll.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/roll/">Roll with the Market</a></h3><span class="no" aria-hidden="true">05</span></div>
+          <p>Students play a live dice market game, choosing IN or OUT each round, then defend their choices with claim, evidence and reasoning.</p>
+          <p class="url">coachw.club/roll</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/itg.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/itg/">Invest, Trade, or Bet?</a></h3><span class="no" aria-hidden="true">06</span></div>
+          <p>Students sort money scenarios into investing, trading or gambling and explain the difference using claim, evidence and reasoning.</p>
+          <p class="url">coachw.club/itg</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/stax.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/stax/">$tax Hall of Fame</a></h3><span class="no" aria-hidden="true">07</span></div>
+          <p>The class record book for BuildYourStax.com, where students build investment portfolios and compete for the best returns.</p>
+          <p class="url">coachw.club/stax</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/loans.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/loans/">Auto Loan Practice</a></h3><span class="no" aria-hidden="true">08</span></div>
+          <p>Students run 36 auto loan offers through an amortization calculator to see how rate and term change the monthly payment and total interest.</p>
+          <p class="url">coachw.club/loans</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/mortgage-rate-explorer.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://mortgage-rate-explorer.vercel.app">Mortgage Rate Explorer</a></h3><span class="no" aria-hidden="true">09</span></div>
+          <p>Students explore 55 years of U.S. mortgage rates on an interactive graph and calculator to see how timing changes the cost of a home.</p>
+          <p class="url">mortgage-rate-explorer.vercel.app</p>
+        </li>
+      </ol>
     </section>
-    <section id="business">
-      <h2>Marketing</h2>
-      <p class="lede">Activities for marketing lessons.</p>
-      <div class="grid">
-      <article class="card">
-        <a class="frame" href="https://coachw.club/markadex/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/markadex</span>
-          <img src="img/markadex.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/markadex/">Markadex Cards</a></h3>
-        <p>Students build a baseball-style card for a real product, scouting its problem, offer, customer and sales stats.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/orgcharts/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/orgcharts</span>
-          <img src="img/orgcharts.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/orgcharts/">Organization Charts</a></h3>
-        <p>Interactive org charts for a marketing lesson on how organizations are structured and who does what.</p>
-      </article>
-      </div>
+    <section class="set" id="marketing" aria-labelledby="h-marketing">
+      <header class="set-head">
+        <h2 id="h-marketing">Marketing</h2>
+        <p>Products, customers, and how a company is organized.</p>
+        <span class="count">2 apps</span>
+      </header>
+      <ol class="binder" start="10">
+        <li class="card">
+          <div class="art"><img src="img/markadex.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/markadex/">Markadex Cards</a></h3><span class="no" aria-hidden="true">10</span></div>
+          <p>Students build a baseball-style card for a real product, scouting its problem, offer, customer and sales stats.</p>
+          <p class="url">coachw.club/markadex</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/orgcharts.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/orgcharts/">Organization Charts</a></h3><span class="no" aria-hidden="true">11</span></div>
+          <p>Interactive org charts for a marketing lesson on how organizations are structured and who does what.</p>
+          <p class="url">coachw.club/orgcharts</p>
+        </li>
+      </ol>
     </section>
-    <section id="cs">
-      <h2>Intro to Computer Programming</h2>
-      <p class="lede">Coding practice, projects and student work.</p>
-      <div class="grid">
-      <article class="card feat">
-        <a class="frame" href="https://coachw.club/icp/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/icp</span>
-          <img src="img/icp-lg.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/icp/">ICP Course Site</a></h3>
-        <p>Students build App Lab projects from a mockup and checklist, then upload them and get a score and corrections in seconds.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/cyoa/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/cyoa</span>
-          <img src="img/cyoa.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/cyoa/">Choose Your Own Adventure</a></h3>
-        <p>Students write branching adventure stories and build them into interactive web pages with HTML.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/flippy-do/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/flippy-do</span>
-          <img src="img/flippy-do.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/flippy-do/">Flippy Do</a></h3>
-        <p>Students flip bits to convert between binary and decimal and see how computers store numbers.</p>
-      </article>
-      </div>
+    <section class="set" id="programming" aria-labelledby="h-programming">
+      <header class="set-head">
+        <h2 id="h-programming">Programming</h2>
+        <p>For Intro to Computer Programming: coding practice, projects and student work.</p>
+        <span class="count">3 apps</span>
+      </header>
+      <ol class="binder" start="12">
+        <li class="card">
+          <div class="art"><img src="img/icp.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/icp/">ICP Course Site</a></h3><span class="no" aria-hidden="true">12</span></div>
+          <p>Students build App Lab projects from a mockup and checklist, then upload them and get a score and corrections in seconds.</p>
+          <p class="url">coachw.club/icp</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/cyoa.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/cyoa/">Choose Your Own Adventure</a></h3><span class="no" aria-hidden="true">13</span></div>
+          <p>Students write branching adventure stories and build them into interactive web pages with HTML.</p>
+          <p class="url">coachw.club/cyoa</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/flippy-do.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/flippy-do/">Flippy Do</a></h3><span class="no" aria-hidden="true">14</span></div>
+          <p>Students flip bits to convert between binary and decimal and see how computers store numbers.</p>
+          <p class="url">coachw.club/flippy-do</p>
+        </li>
+      </ol>
     </section>
-    <section id="classroom">
-      <h2>Every classroom</h2>
-      <p class="lede">Tools for any class, and a reference for teachers.</p>
-      <div class="grid">
-      <article class="card feat">
-        <a class="frame" href="https://mood-meter-ruby.vercel.app" tabindex="-1" aria-hidden="true">
-          <span class="addr">mood-meter-ruby.vercel.app</span>
-          <img src="img/mood-meter-lg.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://mood-meter-ruby.vercel.app">Mood Meter</a></h3>
-        <p>Students in any class check in by naming how they feel by energy and pleasantness, building emotional literacy.</p>
-        <p class="credit">Based on the Mood Meter from the <a href="https://www.ycei.org/">Yale Center for Emotional Intelligence</a>.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://vocab-strats.vercel.app" tabindex="-1" aria-hidden="true">
-          <span class="addr">vocab-strats.vercel.app</span>
-          <img src="img/vocab-strats.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://vocab-strats.vercel.app">Vocabulary Strategies Toolkit</a></h3>
-        <p>A quick reference for teachers: twelve strategies for teaching vocabulary in any subject.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/SLC-fall2026/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/SLC-fall2026</span>
-          <img src="img/SLC-fall2026.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/SLC-fall2026/">Student-Led Conferences</a></h3>
-        <p>A live schedule and agenda display for conference days, as students lead conversations about their own progress.</p>
-      </article>
-      </div>
-    </section>
-    <section id="gmc">
-      <h2>Around GMC</h2>
-      <p class="lede">Sites for GMC clubs and teams.</p>
-      <div class="grid">
-      <article class="card feat">
-        <a class="frame" href="https://coachw.club/bots/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/bots</span>
-          <img src="img/bots-lg.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/bots/">GMC Robotics</a></h3>
-        <p>Team pages, a season calendar and event countdowns for the robotics club.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/rungmc/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/rungmc</span>
-          <img src="img/rungmc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/rungmc/">GMC Running Stats</a></h3>
-        <p>Times, records and leaderboards for the cross country and track teams.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="http://pitcrew.club/" tabindex="-1" aria-hidden="true">
-          <span class="addr">pitcrew.club</span>
-          <img src="img/teamquiz.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="http://pitcrew.club/">Pit Crew Planner</a></h3>
-        <p>Game-day schedules and crew sign-in for the Pit Crew club.</p>
-      </article>
-      <article class="card">
-        <a class="frame" href="https://coachw.club/chs/" tabindex="-1" aria-hidden="true">
-          <span class="addr">coachw.club/chs</span>
-          <img src="img/chs.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="https://coachw.club/chs/">Rock the Block</a></h3>
-        <p>An offline itinerary for the swim team’s weekend away: schedule, heats, seating and directions.</p>
-      </article>
-      </div>
+    <section class="set" id="extras" aria-labelledby="h-extras">
+      <header class="set-head">
+        <h2 id="h-extras">Extras</h2>
+        <p>Tools for every classroom, and sites for GMC clubs and teams.</p>
+        <span class="count">7 apps</span>
+      </header>
+      <ol class="binder" start="15">
+        <li class="card">
+          <div class="art"><img src="img/mood-meter.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://mood-meter-ruby.vercel.app">Mood Meter</a></h3><span class="no" aria-hidden="true">15</span></div>
+          <p>Students in any class check in by naming how they feel by energy and pleasantness, building emotional literacy.</p>
+          <p class="credit">Based on the Mood Meter from the <a href="https://www.ycei.org/">Yale Center for Emotional Intelligence</a>.</p>
+          <p class="url">mood-meter-ruby.vercel.app</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/vocab-strats.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://vocab-strats.vercel.app">Vocabulary Strategies Toolkit</a></h3><span class="no" aria-hidden="true">16</span></div>
+          <p>A quick reference for teachers: twelve strategies for teaching vocabulary in any subject.</p>
+          <p class="url">vocab-strats.vercel.app</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/SLC-fall2026.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/SLC-fall2026/">Student-Led Conferences</a></h3><span class="no" aria-hidden="true">17</span></div>
+          <p>A live schedule and agenda display for conference days, as students lead conversations about their own progress.</p>
+          <p class="url">coachw.club/SLC-fall2026</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/bots.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/bots/">GMC Robotics</a></h3><span class="no" aria-hidden="true">18</span></div>
+          <p>Team pages, a season calendar and event countdowns for the robotics club.</p>
+          <p class="url">coachw.club/bots</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/rungmc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/rungmc/">GMC Running Stats</a></h3><span class="no" aria-hidden="true">19</span></div>
+          <p>Times, records and leaderboards for the cross country and track teams.</p>
+          <p class="url">coachw.club/rungmc</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/teamquiz.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="http://pitcrew.club/">Pit Crew Planner</a></h3><span class="no" aria-hidden="true">20</span></div>
+          <p>Game-day schedules and crew sign-in for the Pit Crew club.</p>
+          <p class="url">pitcrew.club</p>
+        </li>
+        <li class="card">
+          <div class="art"><img src="img/chs.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="https://coachw.club/chs/">Rock the Block</a></h3><span class="no" aria-hidden="true">21</span></div>
+          <p>An offline itinerary for the swim team’s weekend away: schedule, heats, seating and directions.</p>
+          <p class="url">coachw.club/chs</p>
+        </li>
+      </ol>
     </section>
   </main>
   <footer>
-    <div class="wrap">
-      <span>Coach W, Greer Middle College. Updated December 2026.</span>
-    </div>
+    <span class="mark">Coach W</span>
+    <span>Greer Middle College · Updated December 2026</span>
   </footer>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/hero.js"></script>
 </body>
 </html>

@@ -12,15 +12,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://coachw.club"
 GH = "https://github.com/grannyconger"
 
+# (id, title in the menu and on the page, one line under the title)
 SECTIONS = [
     ("finance", "Personal Finance", "Taxes, credit, loans and investing, practiced hands-on."),
-    ("business", "Marketing", "Activities for marketing lessons."),
-    ("cs", "Intro to Computer Programming", "Coding practice, projects and student work."),
-    ("classroom", "Every classroom", "Tools for any class, and a reference for teachers."),
-    ("gmc", "Around GMC", "Sites for GMC clubs and teams."),
+    ("marketing", "Marketing", "Products, customers, and how a company is organized."),
+    ("programming", "Programming", "For Intro to Computer Programming: coding practice, projects and student work."),
+    ("extras", "Extras", "Tools for every classroom, and sites for GMC clubs and teams."),
 ]
-
-HERO = "stax"  # big preview in the header; screenshot at img/hero.jpg
+# older section keys in PROJECTS, folded into the four above
+ALIAS = {"business": "marketing", "cs": "programming", "classroom": "extras", "gmc": "extras"}
 
 # Taglines: what students do, and what it teaches. The section title names the class.
 # (repo, section, title, tagline, live URL, language)
@@ -61,179 +61,127 @@ def address(url):
     return live(url).split("//", 1)[1].rstrip("/")
 
 
-def card(p, featured=False):
-    repo, _, title, blurb, url, _lang = p
-    href = escape(live(url))
-    return f"""      <article class="card{' feat' if featured else ''}">
-        <a class="frame" href="{href}" tabindex="-1" aria-hidden="true">
-          <span class="addr">{escape(address(url))}</span>
-          <img src="img/{repo}{'-lg' if featured else ''}.jpg" alt="" width="{1200 if featured else 800}" height="{750 if featured else 500}" loading="lazy" decoding="async">
-        </a>
-        <h3><a href="{href}">{escape(title)}</a></h3>
-        <p>{escape(blurb)}</p>{credit(repo)}
-      </article>"""
+def section_of(p):
+    return ALIAS.get(p[1], p[1])
 
 
 def credit(repo):
     if repo not in CREDITS:
         return ""
     pre, name, url = CREDITS[repo]
-    return f'\n        <p class="credit">{escape(pre)}<a href="{url}">{escape(name)}</a>.</p>'
+    return f'\n          <p class="credit">{escape(pre)}<a href="{url}">{escape(name)}</a>.</p>'
+
+
+def card(p, no):
+    repo, _, title, blurb, url, _lang = p
+    href = escape(live(url))
+    return f"""        <li class="card">
+          <div class="art"><img src="img/{repo}.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card-top"><h3><a href="{href}">{escape(title)}</a></h3><span class="no" aria-hidden="true">{no:02d}</span></div>
+          <p>{escape(blurb)}</p>{credit(repo)}
+          <p class="url">{escape(address(url))}</p>
+        </li>"""
 
 
 def build():
     n = len(PROJECTS)
-    hero = next(p for p in PROJECTS if p[0] == HERO)
-    nav = "\n".join(f'      <a href="#{k}">{escape(t)} <span>{sum(p[1] == k for p in PROJECTS)}</span></a>' for k, t, _ in SECTIONS)
-    sections = []
+    ordered = [p for k, _, _ in SECTIONS for p in PROJECTS if section_of(p) == k]
+    links = "\n".join(f'          <li><a href="#{k}">{escape(t)}</a></li>' for k, t, _ in SECTIONS)
+    menu = "\n".join(f'        <li><a href="#{k}">{escape(t)} <span>{sum(section_of(p) == k for p in PROJECTS)}</span></a></li>' for k, t, _ in SECTIONS)
+    sections, no = [], 0
     for key, title, lede in SECTIONS:
-        items = [p for p in PROJECTS if p[1] == key]
-        cards = "\n".join(card(p, featured=(i == 0 and len(items) >= 3)) for i, p in enumerate(items))
-        sections.append(f"""    <section id="{key}">
-      <h2>{escape(title)}</h2>
-      <p class="lede">{escape(lede)}</p>
-      <div class="grid">
-{cards}
-      </div>
+        items = [p for p in PROJECTS if section_of(p) == key]
+        cards = []
+        for p in items:
+            no += 1
+            cards.append(card(p, no))
+        sections.append(f"""    <section class="set" id="{key}" aria-labelledby="h-{key}">
+      <header class="set-head">
+        <h2 id="h-{key}">{escape(title)}</h2>
+        <p>{escape(lede)}</p>
+        <span class="count">{len(items)} apps</span>
+      </header>
+      <ol class="binder" start="{no - len(items) + 1}">
+{chr(10).join(cards)}
+      </ol>
     </section>""")
 
     ld = {
         "@context": "https://schema.org", "@type": "CollectionPage",
-        "name": "Coach W — projects", "url": SITE + "/",
+        "name": "Coach W — web apps for Greer Middle College", "url": SITE + "/",
         "mainEntity": {"@type": "ItemList", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "url": live(p[4]), "name": p[2]} for i, p in enumerate(PROJECTS)]},
+            {"@type": "ListItem", "position": i + 1, "url": live(p[4]), "name": p[2]} for i, p in enumerate(ordered)]},
     }
-    desc = f"{n} web apps built by Coach W for classes, clubs and teams at Greer Middle College: personal finance, marketing, computer science and more."
+    desc = f"Custom web apps for GMC students: {n} lessons, tools and sites Coach W built for classes, clubs and teams at Greer Middle College."
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coach W</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coach W · Lessons students play</title>
   <meta name="description" content="{escape(desc)}">
   <link rel="canonical" href="{SITE}/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Coach W — {n} web apps for Greer Middle College">
+  <meta property="og:title" content="Coach W · Lessons students play">
   <meta property="og:description" content="{escape(desc)}">
   <meta property="og:url" content="{SITE}/">
   <meta property="og:image" content="{SITE}/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#232e1f">
+  <meta name="theme-color" content="#0c140b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232e1f'/%3E%3Ctext x='16' y='23.5' font-family='Arial Narrow,Arial,sans-serif' font-size='21' font-weight='800' fill='%23d4af37' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero/land-still-0.webp" as="image" media="(min-aspect-ratio: 9/10)">
+  <link rel="preload" href="img/hero/port-still-0.webp" as="image" media="(max-aspect-ratio: 9/10)">
+  <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-  <style>
-    :root {{
-      --green: #232e1f; --green-2: #2c3927; --gold: #d4af37;
-      --page: #f5f7f2; --raised: #e9ece5; --line: rgb(28 35 26 / .1);
-      --ink: #1c231a; --ink-2: #4b5447; --ink-3: #5f675b;
-      --on-green: #eef0e8; --on-green-2: #b9c0b1;
-      --ease: cubic-bezier(.32, .72, 0, 1);
-    }}
-    * {{ box-sizing: border-box; }}
-    html {{ scroll-padding-top: 64px; }}
-    body {{ margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }}
-    a {{ color: inherit; }}
-    a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }}
-    .wrap {{ max-width: 1200px; margin: 0 auto; padding: 0 32px; }}
-    .vh {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
-
-    /* header: the count is the headline, one real app is the picture */
-    .hero {{ background: var(--green); color: var(--on-green); padding-top: 40px; margin-bottom: 200px; display: flow-root; }}
-    .brand {{ font-weight: 600; font-size: 17px; color: var(--gold); margin: 0 0 56px; }}
-    .intro {{ display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 48px; align-items: end; margin-bottom: 56px; }}
-    .count {{ font-size: clamp(120px, 17vw, 216px); line-height: .78; font-weight: 850; font-stretch: 70%; letter-spacing: -.02em; color: var(--gold); }}
-    h1 {{ margin: 0; font-weight: 500; font-size: 24px; line-height: 1.35; max-width: 30ch; text-wrap: balance; }}
-    .hero-shot {{ display: block; margin-bottom: -160px; text-decoration: none; border-radius: 10px; overflow: hidden; background: var(--green-2);
-                  box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 2px 2px rgb(10 16 8 / .08), 0 4px 4px rgb(10 16 8 / .08), 0 8px 8px rgb(10 16 8 / .08), 0 16px 16px rgb(10 16 8 / .08), 0 32px 32px rgb(10 16 8 / .08); }}
-    .hero-shot .addr {{ background: var(--green-2); color: var(--on-green-2); }}
-    .hero-shot img {{ display: block; width: 100%; aspect-ratio: 12 / 5; height: auto; object-fit: cover; object-position: top; }}
-
-    nav.cats {{ position: sticky; top: 0; z-index: 5; background: rgb(245 247 242 / .94); backdrop-filter: blur(8px); }}
-    nav.cats .wrap {{ display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }}
-    nav.cats a {{ flex: none; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; color: var(--ink-2); transition: background-color .15s ease; }}
-    nav.cats a span {{ color: var(--ink-3); font-variant-numeric: tabular-nums; }}
-
-    section {{ padding-top: 72px; }}
-    h2 {{ margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.05; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; }}
-    .lede {{ margin: 8px 0 32px; color: var(--ink-2); font-size: 17px; text-wrap: pretty; }}
-
-    .grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; grid-auto-flow: row dense; }}
-    .card {{ display: flex; flex-direction: column; min-width: 0; }}
-    .feat {{ grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; }}
-    .feat .frame {{ grid-row: 1 / span 4; }}
-    .feat h3 {{ margin-top: 28px; font-size: 32px; line-height: 1.1; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; }}
-    .feat p {{ font-size: 17px; margin-top: 4px; }}
-    .frame {{ text-decoration: none; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .15s ease; }}
-    .addr {{ display: block; padding: 6px 12px; font-size: 12px; line-height: 16px; color: var(--ink-3); background: var(--raised); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-    .frame img {{ display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; }}
-    h3 {{ margin: 16px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }}
-    h3 a {{ text-decoration: none; }}
-    .card .credit {{ margin-top: 8px; font-size: 13px; color: var(--ink-3); }}
-    .card .credit a {{ text-underline-offset: 2px; }}
-    .card p {{ margin: 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }}
-
-    @media (hover: hover) and (pointer: fine) {{
-      nav.cats a:hover {{ background: var(--raised); color: var(--ink); }}
-      .card:hover .frame {{ box-shadow: 0 0 0 1px rgb(28 35 26 / .35); }}
-      h3 a:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
-    }}
-
-    footer {{ margin-top: 112px; padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }}
-    footer .wrap {{ display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }}
-
-    @media (max-width: 960px) {{
-      .intro {{ grid-template-columns: 1fr; gap: 24px; }}
-      .grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-      .feat {{ display: flex; }}
-      .feat h3 {{ margin-top: 16px; font-size: 26px; }}
-    }}
-    @media (max-width: 600px) {{
-      .wrap {{ padding: 0 20px; }}
-      .hero {{ padding-top: 28px; margin-bottom: 128px; }}
-      .brand {{ margin-bottom: 32px; }}
-      .intro {{ margin-bottom: 40px; }}
-      h1 {{ font-size: 20px; }}
-      .hero-shot {{ margin-bottom: -96px; }}
-      .hero-shot img {{ aspect-ratio: 16 / 10; }}
-      .grid {{ grid-template-columns: 1fr; gap: 40px; }}
-      .feat h3 {{ font-size: 24px; }}
-      section {{ padding-top: 56px; }}
-    }}
-  </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="brand">Coach W</p>
-      <div class="intro">
-        <span class="count" aria-hidden="true">{n}</span>
-        <div>
-          <h1><span class="vh">{n} </span>web apps I’ve built for classes, clubs and teams at Greer Middle College.</h1>
-        </div>
+  <header class="hero" id="hero">
+    <picture class="still">
+      <source media="(prefers-reduced-motion: reduce) and (max-aspect-ratio: 9/10)" srcset="img/hero/port-still-final.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="img/hero/land-still-final.webp">
+      <source media="(max-aspect-ratio: 9/10)" srcset="img/hero/port-still-0.webp">
+      <img src="img/hero/land-still-0.webp" alt="" width="3072" height="2048" fetchpriority="high">
+    </picture>
+    <div class="fx" id="photo"></div>
+    <div class="fx" id="paint"></div>
+    <div class="fx" id="card"></div>
+    <div class="fx" id="rays"></div>
+    <div class="fx" id="fade"></div>
+    <div class="ui">
+      <nav class="top" aria-label="Main">
+        <a class="mark" href="/">Coach W</a>
+        <ul class="links">
+{links}
+        </ul>
+        <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+      </nav>
+      <div class="lockup">
+        <h1>Lessons<br>students<br><em>play</em></h1>
+        <a class="badge" href="#finance"><span>See the apps</span></a>
       </div>
-      <a class="hero-shot" href="{escape(live(hero[4]))}" aria-label="Open {escape(hero[2])}">
-        <span class="addr">{escape(address(hero[4]))}</span>
-        <img src="img/hero.jpg" alt="{escape(hero[2])}: {escape(hero[3])}" width="1200" height="600">
-      </a>
+      <p class="caps"><span>Custom web apps for GMC students</span><span>Greer Middle College</span></p>
     </div>
+    <div class="fx" id="grain"></div>
   </header>
-  <nav class="cats" aria-label="Project categories">
-    <div class="wrap">
-{nav}
+  <dialog id="menu" class="menu" aria-label="Menu">
+    <div class="menu-in">
+      <div class="top"><span class="mark">Coach W</span><button class="menu-close" type="button">Close</button></div>
+      <ol>
+{menu}
+      </ol>
     </div>
-  </nav>
-  <main class="wrap">
+  </dialog>
+  <main>
 {chr(10).join(sections)}
   </main>
   <footer>
-    <div class="wrap">
-      <span>Coach W, Greer Middle College. Updated {date.today().strftime('%B %Y')}.</span>
-    </div>
+    <span class="mark">Coach W</span>
+    <span>Greer Middle College · Updated {date.today().strftime('%B %Y')}</span>
   </footer>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/hero.js"></script>
 </body>
 </html>
 """
